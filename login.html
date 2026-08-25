@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function() {
+      var theme = localStorage.getItem('nirmaan_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.addEventListener('DOMContentLoaded', function() {
+        if (document.body) document.body.setAttribute('data-theme', theme);
+      });
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nirmaan — Login to Construction Design Governance Platform">
+  <title>Nirmaan — Login</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <style>
+    body {
+      background: var(--bg-primary);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: var(--font-sans);
+    }
+    
+    .login-container {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-xl);
+      position: relative;
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--gradient-primary);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin: 0 auto 16px auto;
+      box-shadow: var(--shadow-glow-blue);
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 800;
+      background: var(--gradient-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 6px;
+    }
+
+    .brand-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .error-banner {
+      background: var(--accent-red-soft);
+      border: 1px solid var(--accent-red);
+      color: var(--accent-red);
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      margin-bottom: 20px;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    .demo-accounts-card {
+      width: 100%;
+      max-width: 680px;
+      margin-top: 24px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .demo-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .account-chip {
+      background: var(--bg-input);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .account-chip:hover {
+      border-color: var(--accent-blue);
+      background: var(--bg-tertiary);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Login Card -->
+  <div class="login-container animate-scale-in">
+    <div class="login-header">
+      <div class="brand-icon">🏗️</div>
+      <h1 class="brand-title">Nirmaan</h1>
+      <p class="brand-subtitle">Construction Design Governance Platform<br>Sign in to access your project dashboard</p>
+    </div>
+
+    <!-- Error Container -->
+    <div id="error-msg" class="error-banner">
+      <span>⚠️</span>
+      <span id="error-text">Invalid username or password</span>
+    </div>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label" for="username">Username</label>
+        <input type="text" id="username" class="form-input" placeholder="e.g. Aditya" required autofocus autocomplete="username">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input type="password" id="password" class="form-input" placeholder="e.g. Aditya!" required autocomplete="current-password">
+      </div>
+
+      <button type="submit" id="login-btn" class="btn btn-primary btn-login">
+        Sign In →
+      </button>
+    </form>
+  </div>
+
+  <!-- Quick Fill Demo Credentials Reference -->
+  <div class="demo-accounts-card">
+    <div class="demo-title">
+      <span>💡 Quick Fill Demo Accounts</span>
+      <span style="font-size: 11px; font-weight: 400; color: var(--text-muted);">Click any account to auto-fill</span>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px;" id="account-chips">
+      <!-- Injected via script -->
+    </div>
+  </div>
+
+  <script type="module">
+    import { loginWithCredentials, getCurrentUser } from './js/lib/auth.js';
+    import { PREDEFINED_ACCOUNTS, ROLES } from './js/lib/constants.js';
+
+    // If already logged in, redirect to dashboard
+    if (getCurrentUser()) {
+      window.location.href = 'index.html';
+    }
+
+    const form = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorMsg = document.getElementById('error-msg');
+    const errorText = document.getElementById('error-text');
+    const loginBtn = document.getElementById('login-btn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'Signing in...';
+
+      const username = usernameInput.value;
+      const password = passwordInput.value;
+
+      setTimeout(() => {
+        const result = loginWithCredentials(username, password);
+
+        if (result.success) {
+          window.location.href = 'index.html';
+        } else {
+          errorText.textContent = result.message || 'Invalid username or password';
+          errorMsg.style.display = 'flex';
+          loginBtn.disabled = false;
+          loginBtn.textContent = 'Sign In →';
+        }
+      }, 300);
+    });
+
+    // Populate quick-fill chips
+    const chipsContainer = document.getElementById('account-chips');
+    chipsContainer.innerHTML = Object.values(PREDEFINED_ACCOUNTS).map(acc => {
+      const roleConfig = ROLES[acc.role] || { label: acc.role, icon: '👤' };
+      return `
+        <div class="account-chip" data-user="${acc.username}" data-pass="${acc.password}">
+          <div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">${acc.username}</div>
+            <div style="font-size: 11px; color: var(--text-muted);">${roleConfig.icon} ${roleConfig.label}</div>
+          </div>
+          <span style="font-size: 11px; color: var(--accent-blue); font-family: var(--font-mono);">Fill</span>
+        </div>
+      `;
+    }).join('');
+
+    chipsContainer.querySelectorAll('.account-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        usernameInput.value = chip.dataset.user;
+        passwordInput.value = chip.dataset.pass;
+        errorMsg.style.display = 'none';
+        usernameInput.focus();
+      });
+    });
+  </script>
+</body>
+</html>

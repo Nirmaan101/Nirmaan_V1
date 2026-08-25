@@ -1,0 +1,1453 @@
+// ============================================================
+// Nirmaan — Constants & Configuration
+// All roles, statuses, disciplines, and workflow definitions
+// ============================================================
+
+export const APP_NAME = 'Nirmaan';
+export const APP_VERSION = '1.0.0';
+
+// ---- Stakeholder Roles ----
+export const ROLES = {
+  OWNER: {
+    id: 'OWNER',
+    label: 'Owner / Client',
+    icon: '🏢',
+    color: '#f59e0b',
+    permissions: ['read', 'comment', 'approve_final', 'issue_ifc', 'admin', 'view_audit']
+  },
+  ARCHITECT: {
+    id: 'ARCHITECT',
+    label: 'Lead Architect',
+    icon: '📐',
+    color: '#8b5cf6',
+    permissions: ['read', 'create', 'submit', 'comment', 'approve_design', 'view_audit']
+  },
+  DESIGN_CONSULTANT: {
+    id: 'DESIGN_CONSULTANT',
+    label: 'Design Consultant',
+    icon: '🎨',
+    color: '#ec4899',
+    permissions: ['read', 'create', 'submit', 'comment', 'view_audit']
+  },
+  STRUCTURAL_ENGINEER: {
+    id: 'STRUCTURAL_ENGINEER',
+    label: 'Structural Engineer',
+    icon: '🏗️',
+    color: '#3b82f6',
+    permissions: ['read', 'create', 'submit', 'comment', 'approve_structural', 'view_audit']
+  },
+  MEP_ENGINEER: {
+    id: 'MEP_ENGINEER',
+    label: 'MEP Engineer',
+    icon: '⚡',
+    color: '#f97316',
+    permissions: ['read', 'create', 'submit', 'comment', 'approve_mep', 'view_audit']
+  },
+  PMC: {
+    id: 'PMC',
+    label: 'Project Management Consultant',
+    icon: '🔧',
+    color: '#06b6d4',
+    permissions: ['read', 'comment', 'approve_process', 'issue_ifc', 'admin', 'view_audit']
+  },
+  CONTRACTOR: {
+    id: 'CONTRACTOR',
+    label: 'Contractor / GC',
+    icon: '👷',
+    color: '#10b981',
+    permissions: ['read', 'submit_shop', 'comment', 'approve_constructability', 'view_audit']
+  },
+  AUTHORITY: {
+    id: 'AUTHORITY',
+    label: 'Authority (Regulatory)',
+    icon: '🏛️',
+    color: '#ef4444',
+    permissions: ['read', 'comment', 'approve_regulatory', 'view_audit']
+  }
+};
+
+// ---- Demo Users ----
+export const DEMO_USERS = {
+  OWNER: { id: 'usr_001', name: 'Rajesh Kapoor', email: 'rajesh@meridian.com', org: 'Meridian Properties Ltd.', role: 'OWNER', avatar: 'RK' },
+  ARCHITECT: { id: 'usr_002', name: 'Priya Sharma', email: 'priya@designstudio.com', org: 'Studio Arc Design', role: 'ARCHITECT', avatar: 'PS' },
+  DESIGN_CONSULTANT: { id: 'usr_003', name: 'Arjun Mehta', email: 'arjun@interiors.com', org: 'Vaastu Interiors', role: 'DESIGN_CONSULTANT', avatar: 'AM' },
+  STRUCTURAL_ENGINEER: { id: 'usr_004', name: 'Vikram Singh', email: 'vikram@structeng.com', org: 'StrongBuild Engineers', role: 'STRUCTURAL_ENGINEER', avatar: 'VS' },
+  MEP_ENGINEER: { id: 'usr_005', name: 'Neha Patel', email: 'neha@mepworks.com', org: 'MEP Solutions Pvt Ltd', role: 'MEP_ENGINEER', avatar: 'NP' },
+  PMC: { id: 'usr_006', name: 'Suresh Kumar', email: 'suresh@pmc.com', org: 'ProManage Consultants', role: 'PMC', avatar: 'SK' },
+  CONTRACTOR: { id: 'usr_007', name: 'Mohammed Ali', email: 'ali@buildcorp.com', org: 'BuildCorp Construction', role: 'CONTRACTOR', avatar: 'MA' },
+  AUTHORITY: { id: 'usr_008', name: 'Dr. Anita Desai', email: 'anita@municipality.gov', org: 'Municipal Building Authority', role: 'AUTHORITY', avatar: 'AD' }
+};
+
+// ---- Document Statuses ----
+export const DOC_STATUS = {
+  WIP: { id: 'WIP', label: 'Work in Progress', color: 'gray', icon: '✏️' },
+  INTERNAL_REVIEW: { id: 'INTERNAL_REVIEW', label: 'Internal Review', color: 'blue', icon: '🔍' },
+  SHARED: { id: 'SHARED', label: 'Shared for Coordination', color: 'purple', icon: '🔗' },
+  MULTI_REVIEW: { id: 'MULTI_REVIEW', label: 'Multi-Discipline Review', color: 'amber', icon: '👥' },
+  CONSTRUCTABILITY: { id: 'CONSTRUCTABILITY', label: 'Constructability Review', color: 'cyan', icon: '🏗️' },
+  OWNER_APPROVAL: { id: 'OWNER_APPROVAL', label: 'Owner Approval', color: 'amber', icon: '🏢' },
+  IFC: { id: 'IFC', label: 'Issued for Construction', color: 'emerald', icon: '✅' },
+  ARCHIVED: { id: 'ARCHIVED', label: 'Archived / Superseded', color: 'gray', icon: '📦' }
+};
+
+// ---- Disciplines ----
+export const DISCIPLINES = {
+  ARCHITECTURAL: { id: 'ARCHITECTURAL', label: 'Architectural', abbr: 'ARCH', color: '#a78bfa', cssClass: 'discipline-arch' },
+  STRUCTURAL: { id: 'STRUCTURAL', label: 'Structural', abbr: 'STRUCT', color: '#60a5fa', cssClass: 'discipline-struct' },
+  MEP: { id: 'MEP', label: 'MEP', abbr: 'MEP', color: '#fb923c', cssClass: 'discipline-mep' },
+  LANDSCAPE: { id: 'LANDSCAPE', label: 'Landscape', abbr: 'LAND', color: '#34d399', cssClass: 'discipline-landscape' },
+  CIVIL: { id: 'CIVIL', label: 'Civil', abbr: 'CIVIL', color: '#fbbf24', cssClass: 'discipline-civil' },
+  INTERIOR: { id: 'INTERIOR', label: 'Interior', abbr: 'INT', color: '#f472b6', cssClass: 'discipline-arch' }
+};
+
+// ---- Project Stages ----
+export const PROJECT_STAGES = [
+  { id: 'CONCEPT', label: 'Concept', abbr: 'CD' },
+  { id: 'SCHEMATIC', label: 'Schematic Design', abbr: 'SD' },
+  { id: 'DESIGN_DEV', label: 'Design Development', abbr: 'DD' },
+  { id: 'CONSTRUCTION_DOCS', label: 'Construction Documents', abbr: 'CD' },
+  { id: 'TENDER', label: 'Tender / Bid', abbr: 'TD' },
+  { id: 'CONSTRUCTION', label: 'Construction', abbr: 'CN' },
+  { id: 'HANDOVER', label: 'Handover', abbr: 'HO' }
+];
+
+// ---- Suitability Codes (ISO 19650) ----
+export const SUITABILITY_CODES = {
+  S0: { id: 'S0', label: 'WIP – Work in Progress' },
+  S1: { id: 'S1', label: 'S1 – For Coordination' },
+  S2: { id: 'S2', label: 'S2 – For Information' },
+  S3: { id: 'S3', label: 'S3 – For Review & Comment' },
+  S4: { id: 'S4', label: 'S4 – For Stage Approval' },
+  S6: { id: 'S6', label: 'S6 – For PIM Authorization' },
+  S7: { id: 'S7', label: 'S7 – For AIM Authorization' },
+  D1: { id: 'D1', label: 'D1 – Costing' },
+  D2: { id: 'D2', label: 'D2 – Tender' },
+  D3: { id: 'D3', label: 'D3 – Contractor Design' },
+  D4: { id: 'D4', label: 'D4 – Manufacture / Procure' }
+};
+
+// ---- Change Request Statuses ----
+export const CR_STATUS = {
+  DRAFT: { id: 'DRAFT', label: 'Draft', color: 'gray' },
+  SUBMITTED: { id: 'SUBMITTED', label: 'Submitted', color: 'blue' },
+  UNDER_REVIEW: { id: 'UNDER_REVIEW', label: 'Under Review', color: 'amber' },
+  APPROVED: { id: 'APPROVED', label: 'Approved', color: 'emerald' },
+  REJECTED: { id: 'REJECTED', label: 'Rejected', color: 'red' },
+  IMPLEMENTED: { id: 'IMPLEMENTED', label: 'Implemented', color: 'purple' }
+};
+
+// ---- RFI Statuses ----
+export const RFI_STATUS = {
+  OPEN: { id: 'OPEN', label: 'Open', color: 'blue' },
+  ASSIGNED: { id: 'ASSIGNED', label: 'Assigned', color: 'amber' },
+  ANSWERED: { id: 'ANSWERED', label: 'Answered', color: 'emerald' },
+  CLOSED: { id: 'CLOSED', label: 'Closed', color: 'gray' }
+};
+
+// ---- Audit Actions ----
+export const AUDIT_ACTIONS = {
+  PROJECT_CREATED: 'PROJECT_CREATED',
+  DOCUMENT_UPLOADED: 'DOCUMENT_UPLOADED',
+  REVISION_CREATED: 'REVISION_CREATED',
+  STATUS_CHANGED: 'STATUS_CHANGED',
+  REVIEW_SUBMITTED: 'REVIEW_SUBMITTED',
+  COMMENT_ADDED: 'COMMENT_ADDED',
+  APPROVAL_SIGNED: 'APPROVAL_SIGNED',
+  APPROVAL_REJECTED: 'APPROVAL_REJECTED',
+  CR_CREATED: 'CR_CREATED',
+  CR_STATUS_CHANGED: 'CR_STATUS_CHANGED',
+  RFI_CREATED: 'RFI_CREATED',
+  RFI_RESPONDED: 'RFI_RESPONDED',
+  STAGE_COMPLETED: 'STAGE_COMPLETED',
+  MEMBER_ADDED: 'MEMBER_ADDED',
+  IFC_ISSUED: 'IFC_ISSUED'
+};
+
+// ---- Approval Workflow Steps ----
+export const APPROVAL_STEPS = [
+  { id: 'internal_review', label: 'Internal Review', requiredRoles: ['ARCHITECT', 'DESIGN_CONSULTANT'], quorum: 1 },
+  { id: 'shared_coordination', label: 'Shared Coordination', requiredRoles: ['STRUCTURAL_ENGINEER', 'MEP_ENGINEER'], quorum: 2 },
+  { id: 'constructability', label: 'Constructability Review', requiredRoles: ['CONTRACTOR'], quorum: 1 },
+  { id: 'owner_approval', label: 'Owner Approval', requiredRoles: ['OWNER', 'PMC'], quorum: 1 },
+  { id: 'ifc_release', label: 'Issued for Construction', requiredRoles: ['OWNER', 'PMC'], quorum: 1 }
+];
+
+// ---- Construction Stages ----
+export const CONSTRUCTION_STAGES = [
+  { id: 'excavation', label: 'Excavation & Foundation', order: 1 },
+  { id: 'substructure', label: 'Substructure', order: 2 },
+  { id: 'superstructure', label: 'Superstructure', order: 3 },
+  { id: 'roofing', label: 'Roofing', order: 4 },
+  { id: 'mep_roughin', label: 'MEP Rough-in', order: 5 },
+  { id: 'facade', label: 'Façade & Cladding', order: 6 },
+  { id: 'interiors', label: 'Interior Fit-out', order: 7 },
+  { id: 'mep_finishing', label: 'MEP Finishing', order: 8 },
+  { id: 'landscaping', label: 'Landscaping', order: 9 },
+  { id: 'handover', label: 'Final Inspection & Handover', order: 10 }
+];
+
+// ---- Allowed file types ----
+export const ALLOWED_FILE_TYPES = [
+  'image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/gif',
+  'application/pdf', 'image/svg+xml'
+];
+
+export const MAX_FILE_SIZE = 50 * 1024 * 1024; // 50MB
+// ============================================================
+// Nirmaan — Database Layer (Dexie.js / IndexedDB)
+// All table schemas, CRUD operations, and seed data
+// ============================================================
+
+// We'll use a lightweight IndexedDB wrapper since we can't use npm
+// This is a simplified but fully functional database layer
+
+const DB_NAME = 'NirmaanDB';
+const DB_VERSION = 1;
+
+let db = null;
+
+/**
+ * Open the IndexedDB database and create object stores if needed
+ */
+export function openDatabase() {
+  return new Promise((resolve, reject) => {
+    if (db) { resolve(db); return; }
+
+    const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+    request.onupgradeneeded = (event) => {
+      const database = event.target.result;
+
+      // Projects
+      if (!database.objectStoreNames.contains('projects')) {
+        const projects = database.createObjectStore('projects', { keyPath: 'id' });
+        projects.createIndex('status', 'status');
+        projects.createIndex('createdAt', 'createdAt');
+      }
+
+      // Documents (Design sheets/drawings)
+      if (!database.objectStoreNames.contains('documents')) {
+        const docs = database.createObjectStore('documents', { keyPath: 'id' });
+        docs.createIndex('projectId', 'projectId');
+        docs.createIndex('discipline', 'discipline');
+        docs.createIndex('status', 'status');
+        docs.createIndex('sheetNumber', 'sheetNumber');
+      }
+
+      // Revisions (Version history for documents)
+      if (!database.objectStoreNames.contains('revisions')) {
+        const revs = database.createObjectStore('revisions', { keyPath: 'id' });
+        revs.createIndex('documentId', 'documentId');
+        revs.createIndex('version', 'version');
+        revs.createIndex('createdAt', 'createdAt');
+      }
+
+      // Reviews
+      if (!database.objectStoreNames.contains('reviews')) {
+        const reviews = database.createObjectStore('reviews', { keyPath: 'id' });
+        reviews.createIndex('documentId', 'documentId');
+        reviews.createIndex('projectId', 'projectId');
+        reviews.createIndex('status', 'status');
+        reviews.createIndex('reviewerId', 'reviewerId');
+      }
+
+      // Comments
+      if (!database.objectStoreNames.contains('comments')) {
+        const comments = database.createObjectStore('comments', { keyPath: 'id' });
+        comments.createIndex('reviewId', 'reviewId');
+        comments.createIndex('documentId', 'documentId');
+        comments.createIndex('authorId', 'authorId');
+      }
+
+      // Approvals
+      if (!database.objectStoreNames.contains('approvals')) {
+        const approvals = database.createObjectStore('approvals', { keyPath: 'id' });
+        approvals.createIndex('documentId', 'documentId');
+        approvals.createIndex('projectId', 'projectId');
+        approvals.createIndex('status', 'status');
+      }
+
+      // Change Requests
+      if (!database.objectStoreNames.contains('changeRequests')) {
+        const crs = database.createObjectStore('changeRequests', { keyPath: 'id' });
+        crs.createIndex('projectId', 'projectId');
+        crs.createIndex('status', 'status');
+      }
+
+      // RFIs
+      if (!database.objectStoreNames.contains('rfis')) {
+        const rfis = database.createObjectStore('rfis', { keyPath: 'id' });
+        rfis.createIndex('projectId', 'projectId');
+        rfis.createIndex('status', 'status');
+      }
+
+      // Audit Trail (Hash-chained blocks)
+      if (!database.objectStoreNames.contains('auditTrail')) {
+        const audit = database.createObjectStore('auditTrail', { keyPath: 'index' });
+        audit.createIndex('timestamp', 'timestamp');
+        audit.createIndex('action', 'action');
+        audit.createIndex('entityId', 'entityId');
+        audit.createIndex('actorId', 'actor.userId');
+      }
+
+      // Construction Stages
+      if (!database.objectStoreNames.contains('constructionStages')) {
+        const stages = database.createObjectStore('constructionStages', { keyPath: 'id' });
+        stages.createIndex('projectId', 'projectId');
+        stages.createIndex('stageId', 'stageId');
+      }
+
+      // File Blobs (stored separately for performance)
+      if (!database.objectStoreNames.contains('fileBlobs')) {
+        database.createObjectStore('fileBlobs', { keyPath: 'id' });
+      }
+    };
+
+    request.onsuccess = (event) => {
+      db = event.target.result;
+      resolve(db);
+    };
+
+    request.onerror = (event) => {
+      console.error('Database error:', event.target.error);
+      reject(event.target.error);
+    };
+  });
+}
+
+/**
+ * Get the database instance, opening it if necessary
+ */
+export async function getDB() {
+  if (!db) await openDatabase();
+  return db;
+}
+
+// ---- Generic CRUD Operations ----
+
+/**
+ * Add a record to a store
+ */
+export async function addRecord(storeName, record) {
+  const database = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(storeName, 'readwrite');
+    const store = tx.objectStore(storeName);
+    const request = store.add(record);
+    request.onsuccess = () => resolve(record);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/**
+ * Put (upsert) a record
+ */
+export async function putRecord(storeName, record) {
+  const database = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(storeName, 'readwrite');
+    const store = tx.objectStore(storeName);
+    const request = store.put(record);
+    request.onsuccess = () => resolve(record);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/**
+ * Get a record by key
+ */
+export async function getRecord(storeName, key) {
+  const database = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(storeName, 'readonly');
+    const store = tx.objectStore(storeName);
+    const request = store.get(key);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/**
+ * Get all records from a store
+ */
+export async function getAllRecords(storeName) {
+  const database = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(storeName, 'readonly');
+    const store = tx.objectStore(storeName);
+    const request = store.getAll();
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/**
+ * Get records by index value
+ */
+export async function getByIndex(storeName, indexName, value) {
+  const database = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(storeName, 'readonly');
+    const store = tx.objectStore(storeName);
+    const index = store.index(indexName);
+    const request = index.getAll(value);
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/**
+ * Delete a record by key
+ */
+export async function deleteRecord(storeName, key) {
+  const database = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(storeName, 'readwrite');
+    const store = tx.objectStore(storeName);
+    const request = store.delete(key);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/**
+ * Count records in a store
+ */
+export async function countRecords(storeName) {
+  const database = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(storeName, 'readonly');
+    const store = tx.objectStore(storeName);
+    const request = store.count();
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/**
+ * Count records matching an index value
+ */
+export async function countByIndex(storeName, indexName, value) {
+  const database = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(storeName, 'readonly');
+    const store = tx.objectStore(storeName);
+    const index = store.index(indexName);
+    const request = index.count(value);
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/**
+ * Clear all records in a store
+ */
+export async function clearStore(storeName) {
+  const database = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(storeName, 'readwrite');
+    const store = tx.objectStore(storeName);
+    const request = store.clear();
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+}
+
+/**
+ * Get the last record from a store (by key order)
+ */
+export async function getLastRecord(storeName) {
+  const database = await getDB();
+  return new Promise((resolve, reject) => {
+    const tx = database.transaction(storeName, 'readonly');
+    const store = tx.objectStore(storeName);
+    const request = store.openCursor(null, 'prev');
+    request.onsuccess = (event) => {
+      const cursor = event.target.result;
+      resolve(cursor ? cursor.value : null);
+    };
+    request.onerror = () => reject(request.error);
+  });
+}
+
+// ---- Utility ----
+
+/**
+ * Generate a unique ID
+ */
+export function generateId(prefix = '') {
+  const timestamp = Date.now().toString(36);
+  const random = Math.random().toString(36).substr(2, 9);
+  return prefix ? `${prefix}_${timestamp}_${random}` : `${timestamp}_${random}`;
+}
+
+/**
+ * Reset the entire database (for demo purposes)
+ */
+export async function resetDatabase() {
+  const database = await getDB();
+  const storeNames = Array.from(database.objectStoreNames);
+  const tx = database.transaction(storeNames, 'readwrite');
+  for (const name of storeNames) {
+    tx.objectStore(name).clear();
+  }
+  return new Promise((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+}
+// ============================================================
+// Nirmaan — Authentication & Session Management
+// Simulated auth with role switching for demo
+// ============================================================
+
+import { ROLES, DEMO_USERS } from './constants.js';
+
+const AUTH_KEY = 'Nirmaan_auth';
+
+/**
+ * Get the current authenticated user
+ * @returns {object|null} - Current user or null
+ */
+export function getCurrentUser() {
+  try {
+    const stored = localStorage.getItem(AUTH_KEY);
+    if (stored) return JSON.parse(stored);
+  } catch (e) {
+    console.error('Error reading auth:', e);
+  }
+  return null;
+}
+
+/**
+ * Login as a specific role
+ * @param {string} roleId - The role ID (e.g., 'OWNER', 'ARCHITECT')
+ * @returns {object} - The logged-in user
+ */
+export function loginAs(roleId) {
+  const user = DEMO_USERS[roleId];
+  if (!user) throw new Error(`Unknown role: ${roleId}`);
+  
+  const session = {
+    ...user,
+    loginAt: new Date().toISOString()
+  };
+  
+  localStorage.setItem(AUTH_KEY, JSON.stringify(session));
+  return session;
+}
+
+/**
+ * Logout the current user
+ */
+export function logout() {
+  localStorage.removeItem(AUTH_KEY);
+}
+
+/**
+ * Check if user has a specific permission
+ * @param {string} permission - Permission string
+ * @param {object} user - User object (defaults to current user)
+ * @returns {boolean}
+ */
+export function hasPermission(permission, user = null) {
+  const currentUser = user || getCurrentUser();
+  if (!currentUser) return false;
+  
+  const role = ROLES[currentUser.role];
+  if (!role) return false;
+  
+  return role.permissions.includes(permission);
+}
+
+/**
+ * Check if user can create documents
+ */
+export function canCreate(user = null) {
+  return hasPermission('create', user);
+}
+
+/**
+ * Check if user can approve at any level
+ */
+export function canApprove(user = null) {
+  const currentUser = user || getCurrentUser();
+  if (!currentUser) return false;
+  const role = ROLES[currentUser.role];
+  if (!role) return false;
+  return role.permissions.some(p => p.startsWith('approve'));
+}
+
+/**
+ * Check if user can issue for construction
+ */
+export function canIssueIFC(user = null) {
+  return hasPermission('issue_ifc', user);
+}
+
+/**
+ * Check if user is an admin
+ */
+export function isAdmin(user = null) {
+  return hasPermission('admin', user);
+}
+
+/**
+ * Get the role configuration for a user
+ */
+export function getUserRole(user = null) {
+  const currentUser = user || getCurrentUser();
+  if (!currentUser) return null;
+  return ROLES[currentUser.role] || null;
+}
+
+/**
+ * Check if user has been authenticated
+ */
+export function isAuthenticated() {
+  return getCurrentUser() !== null;
+}
+// ============================================================
+// Nirmaan — Cryptographic Audit Trail
+// SHA-256 hash-chained immutable audit ledger
+// ============================================================
+
+import { getDB, generateId } from './database.js';
+
+/**
+ * Calculate SHA-256 hash of a string using the Web Crypto API
+ * @param {string} message - The string to hash
+ * @returns {Promise<string>} - Hex-encoded hash
+ */
+export async function sha256(message) {
+  const msgUint8 = new TextEncoder().encode(message);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Calculate a file's SHA-256 hash from its ArrayBuffer
+ * @param {ArrayBuffer} buffer - File content
+ * @returns {Promise<string>} - Hex-encoded file hash
+ */
+export async function hashFile(buffer) {
+  const hashBuffer = await crypto.subtle.digest('SHA-256', buffer);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+/**
+ * Calculate the hash for an audit block
+ * @param {number} index - Block index
+ * @param {string} timestamp - ISO timestamp
+ * @param {string} previousHash - Previous block's hash
+ * @param {string} action - Action type
+ * @param {object} actor - Actor details
+ * @param {string} entityId - Entity ID
+ * @param {object} payload - Block payload
+ * @returns {Promise<string>} - Block hash
+ */
+export async function calculateBlockHash(index, timestamp, previousHash, action, actor, entityId, payload) {
+  const content = `${index}|${timestamp}|${previousHash}|${action}|${JSON.stringify(actor)}|${entityId}|${JSON.stringify(payload)}`;
+  return sha256(content);
+}
+
+// Genesis block hash (all zeros)
+const GENESIS_HASH = '0000000000000000000000000000000000000000000000000000000000000000';
+
+/**
+ * Record an audit event, appending it as a new block in the hash chain
+ * @param {string} action - The action type (from AUDIT_ACTIONS)
+ * @param {object} actor - { userId, userName, role, organization }
+ * @param {string} entityId - The ID of the entity being acted on
+ * @param {string} entityType - Type of entity (PROJECT, DOCUMENT, REVIEW, etc.)
+ * @param {object} payload - Additional data about the action
+ * @returns {Promise<object>} - The created audit block
+ */
+export async function recordAudit(action, actor, entityId, entityType, payload = {}) {
+  const database = await getDB();
+
+  // Get the last block to chain from
+  const lastBlock = await new Promise((resolve, reject) => {
+    const tx = database.transaction('auditTrail', 'readonly');
+    const store = tx.objectStore('auditTrail');
+    const request = store.openCursor(null, 'prev');
+    request.onsuccess = (e) => resolve(e.target.result ? e.target.result.value : null);
+    request.onerror = () => reject(request.error);
+  });
+
+  const index = lastBlock ? lastBlock.index + 1 : 0;
+  const previousHash = lastBlock ? lastBlock.hash : GENESIS_HASH;
+  const timestamp = new Date().toISOString();
+
+  const hash = await calculateBlockHash(index, timestamp, previousHash, action, actor, entityId, payload);
+
+  const block = {
+    index,
+    timestamp,
+    previousHash,
+    action,
+    actor: {
+      userId: actor.userId || actor.id,
+      userName: actor.userName || actor.name,
+      role: actor.role,
+      organization: actor.organization || actor.org
+    },
+    entityId,
+    entityType,
+    payload,
+    hash
+  };
+
+  // Append to the audit ledger
+  await new Promise((resolve, reject) => {
+    const tx = database.transaction('auditTrail', 'readwrite');
+    const store = tx.objectStore('auditTrail');
+    const request = store.add(block);
+    request.onsuccess = () => resolve();
+    request.onerror = () => reject(request.error);
+  });
+
+  return block;
+}
+
+/**
+ * Verify the integrity of the entire audit chain
+ * @returns {Promise<{isValid: boolean, totalBlocks: number, message: string, corruptedBlockIndex?: number}>}
+ */
+export async function verifyLedgerIntegrity() {
+  const database = await getDB();
+
+  const blocks = await new Promise((resolve, reject) => {
+    const tx = database.transaction('auditTrail', 'readonly');
+    const store = tx.objectStore('auditTrail');
+    const request = store.getAll();
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+
+  if (blocks.length === 0) {
+    return { isValid: true, totalBlocks: 0, message: 'Audit ledger is empty.' };
+  }
+
+  // Sort by index
+  blocks.sort((a, b) => a.index - b.index);
+
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
+
+    // 1. Verify chain linkage
+    const expectedPrevHash = i === 0 ? GENESIS_HASH : blocks[i - 1].hash;
+    if (block.previousHash !== expectedPrevHash) {
+      return {
+        isValid: false,
+        totalBlocks: blocks.length,
+        corruptedBlockIndex: block.index,
+        message: `Broken hash chain at block #${block.index}: previousHash mismatch.`
+      };
+    }
+
+    // 2. Verify block hash integrity
+    const recalculatedHash = await calculateBlockHash(
+      block.index,
+      block.timestamp,
+      block.previousHash,
+      block.action,
+      block.actor,
+      block.entityId,
+      block.payload
+    );
+
+    if (recalculatedHash !== block.hash) {
+      return {
+        isValid: false,
+        totalBlocks: blocks.length,
+        corruptedBlockIndex: block.index,
+        message: `Tampered data detected at block #${block.index}: hash does not match content.`
+      };
+    }
+  }
+
+  return {
+    isValid: true,
+    totalBlocks: blocks.length,
+    message: `All ${blocks.length} audit blocks cryptographically verified. Chain integrity confirmed.`
+  };
+}
+
+/**
+ * Get all audit blocks, optionally filtered
+ * @param {object} filters - { action, entityId, actorId }
+ * @returns {Promise<Array>}
+ */
+export async function getAuditTrail(filters = {}) {
+  const database = await getDB();
+
+  const blocks = await new Promise((resolve, reject) => {
+    const tx = database.transaction('auditTrail', 'readonly');
+    const store = tx.objectStore('auditTrail');
+    const request = store.getAll();
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+
+  let filtered = blocks.sort((a, b) => b.index - a.index); // newest first
+
+  if (filters.action) {
+    filtered = filtered.filter(b => b.action === filters.action);
+  }
+  if (filters.entityId) {
+    filtered = filtered.filter(b => b.entityId === filters.entityId);
+  }
+  if (filters.actorId) {
+    filtered = filtered.filter(b => b.actor.userId === filters.actorId);
+  }
+
+  return filtered;
+}
+
+/**
+ * Export the audit trail as JSON for legal/compliance purposes
+ * @returns {Promise<string>}
+ */
+export async function exportAuditTrail() {
+  const database = await getDB();
+
+  const blocks = await new Promise((resolve, reject) => {
+    const tx = database.transaction('auditTrail', 'readonly');
+    const store = tx.objectStore('auditTrail');
+    const request = store.getAll();
+    request.onsuccess = () => resolve(request.result || []);
+    request.onerror = () => reject(request.error);
+  });
+
+  blocks.sort((a, b) => a.index - b.index);
+
+  const exportData = {
+    exportedAt: new Date().toISOString(),
+    totalBlocks: blocks.length,
+    genesisHash: GENESIS_HASH,
+    latestHash: blocks.length > 0 ? blocks[blocks.length - 1].hash : GENESIS_HASH,
+    blocks
+  };
+
+  return JSON.stringify(exportData, null, 2);
+}
+// ============================================================
+// Nirmaan — Utility Functions
+// Common helpers for formatting, file handling, etc.
+// ============================================================
+
+/**
+ * Format a date string relative to now
+ * @param {string|Date} date - ISO date string or Date object
+ * @returns {string}
+ */
+export function formatRelativeTime(date) {
+  const now = new Date();
+  const then = new Date(date);
+  const diffMs = now - then;
+  const diffSec = Math.floor(diffMs / 1000);
+  const diffMin = Math.floor(diffSec / 60);
+  const diffHr = Math.floor(diffMin / 60);
+  const diffDays = Math.floor(diffHr / 24);
+
+  if (diffSec < 60) return 'just now';
+  if (diffMin < 60) return `${diffMin}m ago`;
+  if (diffHr < 24) return `${diffHr}h ago`;
+  if (diffDays < 7) return `${diffDays}d ago`;
+  if (diffDays < 30) return `${Math.floor(diffDays / 7)}w ago`;
+  return then.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+/**
+ * Format a date string for display
+ * @param {string|Date} date
+ * @returns {string}
+ */
+export function formatDate(date) {
+  return new Date(date).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
+/**
+ * Format a short date
+ */
+export function formatShortDate(date) {
+  return new Date(date).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+/**
+ * Format file size
+ * @param {number} bytes
+ * @returns {string}
+ */
+export function formatFileSize(bytes) {
+  if (bytes === 0) return '0 B';
+  const sizes = ['B', 'KB', 'MB', 'GB'];
+  const i = Math.floor(Math.log(bytes) / Math.log(1024));
+  return `${(bytes / Math.pow(1024, i)).toFixed(1)} ${sizes[i]}`;
+}
+
+/**
+ * Read a file as base64 data URL
+ * @param {File} file
+ * @returns {Promise<string>}
+ */
+export function readFileAsDataURL(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+}
+
+/**
+ * Read a file as ArrayBuffer (for hashing)
+ * @param {File} file
+ * @returns {Promise<ArrayBuffer>}
+ */
+export function readFileAsArrayBuffer(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsArrayBuffer(file);
+  });
+}
+
+/**
+ * Truncate text to a max length
+ * @param {string} text
+ * @param {number} maxLength
+ * @returns {string}
+ */
+export function truncate(text, maxLength = 60) {
+  if (!text || text.length <= maxLength) return text;
+  return text.substring(0, maxLength) + '…';
+}
+
+/**
+ * Escape HTML to prevent XSS
+ * @param {string} str
+ * @returns {string}
+ */
+export function escapeHtml(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.appendChild(document.createTextNode(str));
+  return div.innerHTML;
+}
+
+/**
+ * Get a deterministic color from a string (for avatars)
+ * @param {string} str
+ * @returns {string}
+ */
+export function stringToColor(str) {
+  const colors = [
+    '#3b82f6', '#8b5cf6', '#ec4899', '#ef4444', '#f97316',
+    '#f59e0b', '#10b981', '#06b6d4', '#6366f1', '#14b8a6'
+  ];
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  return colors[Math.abs(hash) % colors.length];
+}
+
+/**
+ * Debounce a function
+ */
+export function debounce(fn, delay = 300) {
+  let timer;
+  return function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
+/**
+ * Show a toast notification
+ */
+export function showToast(message, type = 'info', duration = 4000) {
+  let container = document.getElementById('toast-container');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toast-container';
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
+
+  const icons = {
+    success: '✓',
+    error: '✕',
+    warning: '⚠',
+    info: 'ℹ'
+  };
+
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `
+    <span style="font-size:18px">${icons[type] || icons.info}</span>
+    <span>${escapeHtml(message)}</span>
+  `;
+
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(100%)';
+    toast.style.transition = 'all 0.3s ease';
+    setTimeout(() => toast.remove(), 300);
+  }, duration);
+}
+
+/**
+ * Create a version string from a number
+ */
+export function formatVersion(major, minor = 0) {
+  return `v${major}.${minor}`;
+}
+
+/**
+ * Generate a sheet number
+ */
+export function generateSheetNumber(discipline, index) {
+  const prefixes = {
+    ARCHITECTURAL: 'A',
+    STRUCTURAL: 'S',
+    MEP: 'M',
+    LANDSCAPE: 'L',
+    CIVIL: 'C',
+    INTERIOR: 'I'
+  };
+  const prefix = prefixes[discipline] || 'X';
+  return `${prefix}-${String(index).padStart(3, '0')}`;
+}
+
+/**
+ * Get file type from MIME type
+ */
+export function getFileType(mimeType) {
+  if (!mimeType) return 'unknown';
+  if (mimeType.startsWith('image/')) return 'image';
+  if (mimeType === 'application/pdf') return 'pdf';
+  return 'other';
+}
+
+/**
+ * Get file extension from name
+ */
+export function getFileExtension(filename) {
+  return filename.split('.').pop().toLowerCase();
+}
+// ============================================================
+// Nirmaan — Demo Seed Data
+// Realistic construction project data for demo
+// ============================================================
+
+import { addRecord, putRecord, getAllRecords, generateId, countRecords } from './database.js';
+import { recordAudit } from './audit.js';
+import { DEMO_USERS, DISCIPLINES, AUDIT_ACTIONS } from './constants.js';
+
+/**
+ * Check if seed data already exists
+ */
+export async function isSeeded() {
+  const count = await countRecords('projects');
+  return count > 0;
+}
+
+/**
+ * Seed the database with demo data
+ */
+export async function seedDatabase() {
+  if (await isSeeded()) return;
+
+  console.log('🌱 Seeding Nirmaan demo data...');
+
+  // ---- Projects ----
+  const projects = [
+    {
+      id: 'proj_001',
+      name: 'Marina Bay Tower',
+      code: 'MBT-2026',
+      description: 'A 42-storey mixed-use commercial tower featuring Grade-A offices, retail podium, and sky garden amenities in the Marina Bay financial district.',
+      location: 'Marina Bay, Singapore',
+      type: 'Commercial High-Rise',
+      status: 'active',
+      stage: 'CONSTRUCTION_DOCS',
+      stageIndex: 3,
+      startDate: '2025-03-15',
+      endDate: '2028-06-30',
+      budget: '₹850 Cr',
+      completion: 62,
+      teamMembers: ['usr_001', 'usr_002', 'usr_003', 'usr_004', 'usr_005', 'usr_006', 'usr_007', 'usr_008'],
+      createdAt: '2025-03-15T09:00:00Z',
+      updatedAt: new Date().toISOString()
+    },
+    {
+      id: 'proj_002',
+      name: 'Greenfield Residences',
+      code: 'GFR-2026',
+      description: 'Premium residential township with 4 towers of luxury apartments, a central clubhouse, landscaped gardens, and underground parking.',
+      location: 'Whitefield, Bengaluru',
+      type: 'Residential Township',
+      status: 'active',
+      stage: 'SCHEMATIC',
+      stageIndex: 1,
+      startDate: '2026-01-10',
+      endDate: '2029-12-31',
+      budget: '₹1,200 Cr',
+      completion: 25,
+      teamMembers: ['usr_001', 'usr_002', 'usr_004', 'usr_005', 'usr_006', 'usr_007'],
+      createdAt: '2026-01-10T09:00:00Z',
+      updatedAt: new Date().toISOString()
+    },
+    {
+      id: 'proj_003',
+      name: 'Metro Station – Line 4',
+      code: 'MTR-L4-07',
+      description: 'Underground metro station including platform level, concourse, ventilation shafts, and pedestrian access tunnels.',
+      location: 'Andheri, Mumbai',
+      type: 'Infrastructure',
+      status: 'active',
+      stage: 'DESIGN_DEV',
+      stageIndex: 2,
+      startDate: '2025-08-01',
+      endDate: '2028-03-15',
+      budget: '₹420 Cr',
+      completion: 45,
+      teamMembers: ['usr_001', 'usr_002', 'usr_004', 'usr_005', 'usr_006', 'usr_007', 'usr_008'],
+      createdAt: '2025-08-01T09:00:00Z',
+      updatedAt: new Date().toISOString()
+    },
+    {
+      id: 'proj_004',
+      name: 'Heritage Hotel Restoration',
+      code: 'HHR-2025',
+      description: 'Careful restoration and adaptive reuse of a 1920s colonial-era hotel into a 120-room luxury heritage property.',
+      location: 'Fort Kochi, Kerala',
+      type: 'Heritage / Restoration',
+      status: 'completed',
+      stage: 'HANDOVER',
+      stageIndex: 6,
+      startDate: '2024-04-01',
+      endDate: '2026-06-30',
+      budget: '₹180 Cr',
+      completion: 100,
+      teamMembers: ['usr_001', 'usr_002', 'usr_003', 'usr_006'],
+      createdAt: '2024-04-01T09:00:00Z',
+      updatedAt: '2026-06-30T09:00:00Z'
+    }
+  ];
+
+  for (const project of projects) {
+    await addRecord('projects', project);
+  }
+
+  // ---- Documents for Marina Bay Tower ----
+  const now = Date.now();
+  const documents = [
+    // Architectural
+    { id: 'doc_001', projectId: 'proj_001', sheetNumber: 'A-001', title: 'Site Plan & Context', discipline: 'ARCHITECTURAL', currentRev: 'C', currentVersion: 3, status: 'IFC', suitability: 'S4', author: 'usr_002', fileType: 'image/png', fileName: 'A-001_SitePlan_RevC.png', fileSize: 2400000, createdAt: new Date(now - 86400000 * 30).toISOString(), updatedAt: new Date(now - 86400000 * 2).toISOString() },
+    { id: 'doc_002', projectId: 'proj_001', sheetNumber: 'A-101', title: 'Ground Floor Plan', discipline: 'ARCHITECTURAL', currentRev: 'D', currentVersion: 4, status: 'SHARED', suitability: 'S3', author: 'usr_002', fileType: 'image/png', fileName: 'A-101_GF_Plan_RevD.png', fileSize: 3200000, createdAt: new Date(now - 86400000 * 25).toISOString(), updatedAt: new Date(now - 86400000 * 1).toISOString() },
+    { id: 'doc_003', projectId: 'proj_001', sheetNumber: 'A-102', title: 'Typical Floor Plan (Levels 5-35)', discipline: 'ARCHITECTURAL', currentRev: 'B', currentVersion: 2, status: 'MULTI_REVIEW', suitability: 'S3', author: 'usr_002', fileType: 'image/jpeg', fileName: 'A-102_TypicalFloor_RevB.jpg', fileSize: 2800000, createdAt: new Date(now - 86400000 * 20).toISOString(), updatedAt: new Date(now - 3600000 * 5).toISOString() },
+    { id: 'doc_004', projectId: 'proj_001', sheetNumber: 'A-201', title: 'North Elevation', discipline: 'ARCHITECTURAL', currentRev: 'A', currentVersion: 1, status: 'WIP', suitability: 'S0', author: 'usr_002', fileType: 'image/png', fileName: 'A-201_NorthElev_RevA.png', fileSize: 1800000, createdAt: new Date(now - 86400000 * 5).toISOString(), updatedAt: new Date(now - 86400000 * 5).toISOString() },
+    { id: 'doc_005', projectId: 'proj_001', sheetNumber: 'A-301', title: 'Lobby Detail & Finishes', discipline: 'ARCHITECTURAL', currentRev: 'B', currentVersion: 2, status: 'INTERNAL_REVIEW', suitability: 'S1', author: 'usr_003', fileType: 'image/png', fileName: 'A-301_LobbyDetail_RevB.png', fileSize: 4100000, createdAt: new Date(now - 86400000 * 15).toISOString(), updatedAt: new Date(now - 86400000 * 1).toISOString() },
+
+    // Structural
+    { id: 'doc_006', projectId: 'proj_001', sheetNumber: 'S-001', title: 'Foundation Plan', discipline: 'STRUCTURAL', currentRev: 'C', currentVersion: 3, status: 'IFC', suitability: 'S4', author: 'usr_004', fileType: 'image/png', fileName: 'S-001_Foundation_RevC.png', fileSize: 2900000, createdAt: new Date(now - 86400000 * 40).toISOString(), updatedAt: new Date(now - 86400000 * 10).toISOString() },
+    { id: 'doc_007', projectId: 'proj_001', sheetNumber: 'S-101', title: 'Column Grid Layout', discipline: 'STRUCTURAL', currentRev: 'D', currentVersion: 4, status: 'CONSTRUCTABILITY', suitability: 'S3', author: 'usr_004', fileType: 'image/png', fileName: 'S-101_ColumnGrid_RevD.png', fileSize: 2100000, createdAt: new Date(now - 86400000 * 35).toISOString(), updatedAt: new Date(now - 3600000 * 8).toISOString() },
+    { id: 'doc_008', projectId: 'proj_001', sheetNumber: 'S-201', title: 'Core Wall Reinforcement', discipline: 'STRUCTURAL', currentRev: 'B', currentVersion: 2, status: 'SHARED', suitability: 'S2', author: 'usr_004', fileType: 'image/jpeg', fileName: 'S-201_CoreWall_RevB.jpg', fileSize: 3400000, createdAt: new Date(now - 86400000 * 18).toISOString(), updatedAt: new Date(now - 86400000 * 3).toISOString() },
+
+    // MEP
+    { id: 'doc_009', projectId: 'proj_001', sheetNumber: 'M-101', title: 'HVAC Duct Routing – Levels 1-10', discipline: 'MEP', currentRev: 'C', currentVersion: 3, status: 'MULTI_REVIEW', suitability: 'S3', author: 'usr_005', fileType: 'image/png', fileName: 'M-101_HVAC_RevC.png', fileSize: 2700000, createdAt: new Date(now - 86400000 * 22).toISOString(), updatedAt: new Date(now - 3600000 * 2).toISOString() },
+    { id: 'doc_010', projectId: 'proj_001', sheetNumber: 'M-201', title: 'Electrical Single Line Diagram', discipline: 'MEP', currentRev: 'A', currentVersion: 1, status: 'WIP', suitability: 'S0', author: 'usr_005', fileType: 'image/png', fileName: 'M-201_SLD_RevA.png', fileSize: 1500000, createdAt: new Date(now - 86400000 * 8).toISOString(), updatedAt: new Date(now - 86400000 * 8).toISOString() },
+    { id: 'doc_011', projectId: 'proj_001', sheetNumber: 'M-301', title: 'Fire Protection Layout', discipline: 'MEP', currentRev: 'B', currentVersion: 2, status: 'OWNER_APPROVAL', suitability: 'S4', author: 'usr_005', fileType: 'image/jpeg', fileName: 'M-301_FireProt_RevB.jpg', fileSize: 2300000, createdAt: new Date(now - 86400000 * 14).toISOString(), updatedAt: new Date(now - 86400000 * 1).toISOString() },
+
+    // Landscape
+    { id: 'doc_012', projectId: 'proj_001', sheetNumber: 'L-001', title: 'Landscape Masterplan', discipline: 'LANDSCAPE', currentRev: 'A', currentVersion: 1, status: 'INTERNAL_REVIEW', suitability: 'S1', author: 'usr_003', fileType: 'image/png', fileName: 'L-001_Landscape_RevA.png', fileSize: 3800000, createdAt: new Date(now - 86400000 * 7).toISOString(), updatedAt: new Date(now - 86400000 * 7).toISOString() },
+  ];
+
+  for (const doc of documents) {
+    await addRecord('documents', doc);
+  }
+
+  // ---- Revisions for some documents ----
+  const revisions = [
+    // A-001 revisions
+    { id: 'rev_001', documentId: 'doc_001', version: 1, revCode: 'A', changeNotes: 'Initial site plan submission', author: 'usr_002', fileHash: 'a1b2c3d4e5f6...', createdAt: new Date(now - 86400000 * 30).toISOString() },
+    { id: 'rev_002', documentId: 'doc_001', version: 2, revCode: 'B', changeNotes: 'Updated setbacks per municipal feedback', author: 'usr_002', fileHash: 'f6e5d4c3b2a1...', createdAt: new Date(now - 86400000 * 20).toISOString() },
+    { id: 'rev_003', documentId: 'doc_001', version: 3, revCode: 'C', changeNotes: 'Final site plan with approved access roads', author: 'usr_002', fileHash: 'c3d4e5f6a1b2...', createdAt: new Date(now - 86400000 * 2).toISOString() },
+
+    // A-101 revisions
+    { id: 'rev_004', documentId: 'doc_002', version: 1, revCode: 'A', changeNotes: 'Initial ground floor layout', author: 'usr_002', fileHash: 'b2c3d4e5f6a1...', createdAt: new Date(now - 86400000 * 25).toISOString() },
+    { id: 'rev_005', documentId: 'doc_002', version: 2, revCode: 'B', changeNotes: 'Relocated lobby entrance 3m west', author: 'usr_002', fileHash: 'd4e5f6a1b2c3...', createdAt: new Date(now - 86400000 * 18).toISOString() },
+    { id: 'rev_006', documentId: 'doc_002', version: 3, revCode: 'C', changeNotes: 'Added fire staircase per code review', author: 'usr_002', fileHash: 'e5f6a1b2c3d4...', createdAt: new Date(now - 86400000 * 10).toISOString() },
+    { id: 'rev_007', documentId: 'doc_002', version: 4, revCode: 'D', changeNotes: 'Revised column grid alignment with structural', author: 'usr_002', fileHash: 'f6a1b2c3d4e5...', createdAt: new Date(now - 86400000 * 1).toISOString() },
+
+    // S-101 revisions
+    { id: 'rev_008', documentId: 'doc_007', version: 1, revCode: 'A', changeNotes: 'Initial column grid based on architectural layout', author: 'usr_004', fileHash: 'a1c3e5b2d4f6...', createdAt: new Date(now - 86400000 * 35).toISOString() },
+    { id: 'rev_009', documentId: 'doc_007', version: 2, revCode: 'B', changeNotes: 'Shifted elevator core 400mm east', author: 'usr_004', fileHash: 'c3e5a1d4b2f6...', createdAt: new Date(now - 86400000 * 28).toISOString() },
+    { id: 'rev_010', documentId: 'doc_007', version: 3, revCode: 'C', changeNotes: 'Added transfer beam at L10 for cantilever', author: 'usr_004', fileHash: 'e5a1c3f6d4b2...', createdAt: new Date(now - 86400000 * 15).toISOString() },
+    { id: 'rev_011', documentId: 'doc_007', version: 4, revCode: 'D', changeNotes: 'Updated for MEP coordination clearances', author: 'usr_004', fileHash: 'b2d4f6a1c3e5...', createdAt: new Date(now - 3600000 * 8).toISOString() },
+  ];
+
+  for (const rev of revisions) {
+    await addRecord('revisions', rev);
+  }
+
+  // ---- Reviews ----
+  const reviews = [
+    {
+      id: 'rvw_001',
+      projectId: 'proj_001',
+      documentId: 'doc_003',
+      title: 'Typical Floor Plan — Multi-Discipline Coordination Review',
+      status: 'in_progress',
+      reviewType: 'multi_discipline',
+      requestedBy: 'usr_002',
+      reviewers: [
+        { userId: 'usr_004', status: 'approved', comment: 'Structural grid alignment verified. Column spacing OK.', timestamp: new Date(now - 3600000 * 4).toISOString() },
+        { userId: 'usr_005', status: 'pending', comment: null, timestamp: null },
+        { userId: 'usr_007', status: 'pending', comment: null, timestamp: null }
+      ],
+      dueDate: new Date(now + 86400000 * 3).toISOString(),
+      createdAt: new Date(now - 3600000 * 5).toISOString()
+    },
+    {
+      id: 'rvw_002',
+      projectId: 'proj_001',
+      documentId: 'doc_009',
+      title: 'HVAC Duct Routing — Clash Check Review',
+      status: 'in_progress',
+      reviewType: 'coordination',
+      requestedBy: 'usr_005',
+      reviewers: [
+        { userId: 'usr_002', status: 'changes_requested', comment: 'Duct routing conflicts with lobby ceiling height. Please lower by 150mm.', timestamp: new Date(now - 3600000 * 2).toISOString() },
+        { userId: 'usr_004', status: 'approved', comment: 'No structural conflicts detected.', timestamp: new Date(now - 3600000 * 1).toISOString() }
+      ],
+      dueDate: new Date(now + 86400000 * 5).toISOString(),
+      createdAt: new Date(now - 3600000 * 6).toISOString()
+    },
+    {
+      id: 'rvw_003',
+      projectId: 'proj_001',
+      documentId: 'doc_011',
+      title: 'Fire Protection Layout — Owner Review',
+      status: 'pending',
+      reviewType: 'owner_approval',
+      requestedBy: 'usr_005',
+      reviewers: [
+        { userId: 'usr_001', status: 'pending', comment: null, timestamp: null },
+        { userId: 'usr_006', status: 'pending', comment: null, timestamp: null }
+      ],
+      dueDate: new Date(now + 86400000 * 7).toISOString(),
+      createdAt: new Date(now - 86400000 * 1).toISOString()
+    }
+  ];
+
+  for (const review of reviews) {
+    await addRecord('reviews', review);
+  }
+
+  // ---- Comments ----
+  const comments = [
+    { id: 'cmt_001', reviewId: 'rvw_001', documentId: 'doc_003', authorId: 'usr_004', authorName: 'Vikram Singh', authorRole: 'STRUCTURAL_ENGINEER', text: 'Column C-12 spacing looks tight. Verified against structural model — clearance is 2.4m which is within tolerance.', pinX: 45, pinY: 32, resolved: true, createdAt: new Date(now - 3600000 * 4).toISOString() },
+    { id: 'cmt_002', reviewId: 'rvw_001', documentId: 'doc_003', authorId: 'usr_002', authorName: 'Priya Sharma', authorRole: 'ARCHITECT', text: 'Confirmed. We can proceed with the current grid. @Neha please check MEP clearances around C-12.', pinX: 45, pinY: 32, resolved: true, parentId: 'cmt_001', createdAt: new Date(now - 3600000 * 3.5).toISOString() },
+    { id: 'cmt_003', reviewId: 'rvw_002', documentId: 'doc_009', authorId: 'usr_002', authorName: 'Priya Sharma', authorRole: 'ARCHITECT', text: 'The supply duct near Grid B-7 is showing 2.6m soffit height in the lobby area. Our minimum ceiling height is 3.0m clear. Please re-route or reduce duct size.', pinX: 62, pinY: 48, resolved: false, createdAt: new Date(now - 3600000 * 2).toISOString() },
+    { id: 'cmt_004', reviewId: 'rvw_002', documentId: 'doc_009', authorId: 'usr_005', authorName: 'Neha Patel', authorRole: 'MEP_ENGINEER', text: 'Acknowledged. We can use a flat oval duct profile to reduce the height by 200mm. Will update in Rev D.', pinX: 62, pinY: 48, resolved: false, parentId: 'cmt_003', createdAt: new Date(now - 3600000 * 1.5).toISOString() },
+  ];
+
+  for (const comment of comments) {
+    await addRecord('comments', comment);
+  }
+
+  // ---- Change Requests ----
+  const changeRequests = [
+    {
+      id: 'cr_001',
+      projectId: 'proj_001',
+      title: 'Elevator Core Relocation — 400mm East Shift',
+      description: 'Structural analysis revealed the elevator core position conflicts with underground utility routing. Proposing a 400mm eastward shift of the entire core assembly.',
+      justification: 'Underground utility survey results (completed 15 Aug) show a high-voltage cable run directly beneath the original core position. Shifting east avoids costly utility diversion.',
+      status: 'APPROVED',
+      priority: 'high',
+      affectedDocuments: ['doc_002', 'doc_007', 'doc_009'],
+      costImpact: '₹12 Lakhs (additional formwork)',
+      scheduleImpact: '3 days delay on structural phase',
+      requestedBy: 'usr_004',
+      approvedBy: ['usr_001', 'usr_002', 'usr_006'],
+      createdAt: new Date(now - 86400000 * 12).toISOString(),
+      updatedAt: new Date(now - 86400000 * 8).toISOString()
+    },
+    {
+      id: 'cr_002',
+      projectId: 'proj_001',
+      title: 'Façade Material Change — Composite Panel to Terracotta',
+      description: 'Proposing a change from aluminium composite panels (ACP) to terracotta rainscreen cladding for the podium levels 1-4.',
+      justification: 'Recent fire safety regulations prohibit ACP usage below 15m height. Terracotta offers superior fire rating and aesthetic appeal.',
+      status: 'UNDER_REVIEW',
+      priority: 'medium',
+      affectedDocuments: ['doc_004'],
+      costImpact: '₹45 Lakhs increase',
+      scheduleImpact: '2 weeks for procurement lead time',
+      requestedBy: 'usr_002',
+      approvedBy: [],
+      createdAt: new Date(now - 86400000 * 3).toISOString(),
+      updatedAt: new Date(now - 86400000 * 1).toISOString()
+    },
+    {
+      id: 'cr_003',
+      projectId: 'proj_001',
+      title: 'Additional Fire Staircase — Level 20',
+      description: 'Building code authority requires an additional fire staircase serving levels 15-25 due to revised occupancy load calculations.',
+      justification: 'Mandatory compliance with NBC 2026 amended clause 4.4.3.2 for buildings exceeding 45m height with mixed occupancy.',
+      status: 'SUBMITTED',
+      priority: 'critical',
+      affectedDocuments: ['doc_002', 'doc_003', 'doc_006', 'doc_007'],
+      costImpact: '₹1.8 Cr (new staircase core + structural modifications)',
+      scheduleImpact: '6 weeks overall delay',
+      requestedBy: 'usr_008',
+      approvedBy: [],
+      createdAt: new Date(now - 86400000 * 1).toISOString(),
+      updatedAt: new Date(now - 3600000 * 4).toISOString()
+    }
+  ];
+
+  for (const cr of changeRequests) {
+    await addRecord('changeRequests', cr);
+  }
+
+  // ---- RFIs ----
+  const rfis = [
+    {
+      id: 'rfi_001',
+      projectId: 'proj_001',
+      title: 'Ceiling void depth at lobby — clarification needed',
+      description: 'Drawings A-101 Rev D shows 600mm ceiling void, but M-101 Rev C shows 800mm duct depth at Grid B-7. Please clarify the coordination solution.',
+      status: 'OPEN',
+      priority: 'high',
+      documentId: 'doc_002',
+      assignedTo: 'usr_002',
+      requestedBy: 'usr_007',
+      response: null,
+      dueDate: new Date(now + 86400000 * 5).toISOString(),
+      createdAt: new Date(now - 86400000 * 2).toISOString()
+    },
+    {
+      id: 'rfi_002',
+      projectId: 'proj_001',
+      title: 'Foundation reinforcement bar specification',
+      description: 'S-001 Rev C specifies Fe500D TMT bars but supplier availability is limited. Can Fe500 be accepted as an alternative?',
+      status: 'ANSWERED',
+      priority: 'medium',
+      documentId: 'doc_006',
+      assignedTo: 'usr_004',
+      requestedBy: 'usr_007',
+      response: 'Fe500D must be used as specified. It provides the ductility class required for seismic Zone IV. Alternative suppliers have been identified — see attached procurement note.',
+      respondedAt: new Date(now - 86400000 * 1).toISOString(),
+      dueDate: new Date(now + 86400000 * 2).toISOString(),
+      createdAt: new Date(now - 86400000 * 5).toISOString()
+    }
+  ];
+
+  for (const rfi of rfis) {
+    await addRecord('rfis', rfi);
+  }
+
+  // ---- Approvals ----
+  const approvals = [
+    {
+      id: 'appr_001',
+      projectId: 'proj_001',
+      documentId: 'doc_001',
+      title: 'Site Plan IFC Approval',
+      status: 'approved',
+      currentStep: 4,
+      steps: [
+        { id: 'internal_review', label: 'Internal Review', status: 'approved', signedBy: 'usr_002', signedAt: new Date(now - 86400000 * 25).toISOString() },
+        { id: 'shared_coordination', label: 'Multi-Discipline', status: 'approved', signedBy: 'usr_004', signedAt: new Date(now - 86400000 * 20).toISOString() },
+        { id: 'constructability', label: 'Constructability', status: 'approved', signedBy: 'usr_007', signedAt: new Date(now - 86400000 * 15).toISOString() },
+        { id: 'owner_approval', label: 'Owner Approval', status: 'approved', signedBy: 'usr_001', signedAt: new Date(now - 86400000 * 10).toISOString() },
+        { id: 'ifc_release', label: 'IFC Release', status: 'approved', signedBy: 'usr_006', signedAt: new Date(now - 86400000 * 8).toISOString() }
+      ],
+      createdAt: new Date(now - 86400000 * 25).toISOString()
+    },
+    {
+      id: 'appr_002',
+      projectId: 'proj_001',
+      documentId: 'doc_007',
+      title: 'Column Grid Constructability Review',
+      status: 'in_progress',
+      currentStep: 2,
+      steps: [
+        { id: 'internal_review', label: 'Internal Review', status: 'approved', signedBy: 'usr_004', signedAt: new Date(now - 86400000 * 12).toISOString() },
+        { id: 'shared_coordination', label: 'Multi-Discipline', status: 'approved', signedBy: 'usr_002', signedAt: new Date(now - 86400000 * 8).toISOString() },
+        { id: 'constructability', label: 'Constructability', status: 'active', signedBy: null, signedAt: null },
+        { id: 'owner_approval', label: 'Owner Approval', status: 'pending', signedBy: null, signedAt: null },
+        { id: 'ifc_release', label: 'IFC Release', status: 'pending', signedBy: null, signedAt: null }
+      ],
+      createdAt: new Date(now - 86400000 * 12).toISOString()
+    },
+    {
+      id: 'appr_003',
+      projectId: 'proj_001',
+      documentId: 'doc_011',
+      title: 'Fire Protection Owner Approval',
+      status: 'in_progress',
+      currentStep: 3,
+      steps: [
+        { id: 'internal_review', label: 'Internal Review', status: 'approved', signedBy: 'usr_005', signedAt: new Date(now - 86400000 * 6).toISOString() },
+        { id: 'shared_coordination', label: 'Multi-Discipline', status: 'approved', signedBy: 'usr_004', signedAt: new Date(now - 86400000 * 4).toISOString() },
+        { id: 'constructability', label: 'Constructability', status: 'approved', signedBy: 'usr_007', signedAt: new Date(now - 86400000 * 2).toISOString() },
+        { id: 'owner_approval', label: 'Owner Approval', status: 'active', signedBy: null, signedAt: null },
+        { id: 'ifc_release', label: 'IFC Release', status: 'pending', signedBy: null, signedAt: null }
+      ],
+      createdAt: new Date(now - 86400000 * 6).toISOString()
+    }
+  ];
+
+  for (const approval of approvals) {
+    await addRecord('approvals', approval);
+  }
+
+  // ---- Construction Stages for completed project ----
+  const constructionStages = [
+    { id: 'cs_001', projectId: 'proj_004', stageId: 'excavation', label: 'Excavation & Foundation', status: 'completed', completedAt: '2024-08-15T09:00:00Z', signedBy: ['usr_001', 'usr_006'], photos: [] },
+    { id: 'cs_002', projectId: 'proj_004', stageId: 'substructure', label: 'Substructure', status: 'completed', completedAt: '2024-11-20T09:00:00Z', signedBy: ['usr_001', 'usr_006'], photos: [] },
+    { id: 'cs_003', projectId: 'proj_004', stageId: 'superstructure', label: 'Superstructure', status: 'completed', completedAt: '2025-03-10T09:00:00Z', signedBy: ['usr_001', 'usr_006'], photos: [] },
+  ];
+
+  for (const stage of constructionStages) {
+    await addRecord('constructionStages', stage);
+  }
+
+  // ---- Seed a few audit trail entries ----
+  const auditActor = { userId: 'usr_002', userName: 'Priya Sharma', role: 'ARCHITECT', organization: 'Studio Arc Design' };
+  await recordAudit(AUDIT_ACTIONS.PROJECT_CREATED, { userId: 'usr_001', userName: 'Rajesh Kapoor', role: 'OWNER', organization: 'Meridian Properties Ltd.' }, 'proj_001', 'PROJECT', { projectName: 'Marina Bay Tower' });
+  await recordAudit(AUDIT_ACTIONS.DOCUMENT_UPLOADED, auditActor, 'doc_001', 'DOCUMENT', { sheetNumber: 'A-001', title: 'Site Plan & Context', revision: 'A' });
+  await recordAudit(AUDIT_ACTIONS.REVISION_CREATED, auditActor, 'doc_001', 'DOCUMENT', { sheetNumber: 'A-001', revision: 'B', changeNotes: 'Updated setbacks per municipal feedback' });
+  await recordAudit(AUDIT_ACTIONS.REVISION_CREATED, auditActor, 'doc_001', 'DOCUMENT', { sheetNumber: 'A-001', revision: 'C', changeNotes: 'Final site plan with approved access roads' });
+  await recordAudit(AUDIT_ACTIONS.APPROVAL_SIGNED, { userId: 'usr_001', userName: 'Rajesh Kapoor', role: 'OWNER', organization: 'Meridian Properties Ltd.' }, 'doc_001', 'DOCUMENT', { approvalType: 'Owner Approval', sheetNumber: 'A-001' });
+  await recordAudit(AUDIT_ACTIONS.IFC_ISSUED, { userId: 'usr_006', userName: 'Suresh Kumar', role: 'PMC', organization: 'ProManage Consultants' }, 'doc_001', 'DOCUMENT', { sheetNumber: 'A-001', title: 'Site Plan & Context' });
+  await recordAudit(AUDIT_ACTIONS.CR_CREATED, { userId: 'usr_004', userName: 'Vikram Singh', role: 'STRUCTURAL_ENGINEER', organization: 'StrongBuild Engineers' }, 'cr_001', 'CHANGE_REQUEST', { title: 'Elevator Core Relocation — 400mm East Shift' });
+  await recordAudit(AUDIT_ACTIONS.CR_STATUS_CHANGED, { userId: 'usr_001', userName: 'Rajesh Kapoor', role: 'OWNER', organization: 'Meridian Properties Ltd.' }, 'cr_001', 'CHANGE_REQUEST', { title: 'Elevator Core Relocation', newStatus: 'APPROVED' });
+  await recordAudit(AUDIT_ACTIONS.COMMENT_ADDED, { userId: 'usr_004', userName: 'Vikram Singh', role: 'STRUCTURAL_ENGINEER', organization: 'StrongBuild Engineers' }, 'doc_003', 'DOCUMENT', { comment: 'Column C-12 spacing verified', sheetNumber: 'A-102' });
+  await recordAudit(AUDIT_ACTIONS.RFI_CREATED, { userId: 'usr_007', userName: 'Mohammed Ali', role: 'CONTRACTOR', organization: 'BuildCorp Construction' }, 'rfi_001', 'RFI', { title: 'Ceiling void depth at lobby' });
+
+  console.log('✅ Demo data seeded successfully!');
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>Nirmaan Debug</title></head>
+<body style="background:#111;color:#eee;font-family:monospace;padding:20px;">
+<h2>Nirmaan Module Loader Debug</h2>
+<div id="log"></div>
+<script>
+function log(msg, ok) {
+  var d = document.getElementById('log');
+  d.innerHTML += '<div style="color:' + (ok ? '#0f0' : '#f00') + '">' + msg + '</div>';
+}
+
+async function test() {
+  // Test 1: constants
+  try { await import('./js/lib/constants.js'); log('✅ constants.js loaded', true); }
+  catch(e) { log('❌ constants.js FAILED: ' + e.message, false); return; }
+
+  // Test 2: utils
+  try { await import('./js/lib/utils.js'); log('✅ utils.js loaded', true); }
+  catch(e) { log('❌ utils.js FAILED: ' + e.message, false); return; }
+
+  // Test 3: database
+  try { 
+    var db = await import('./js/lib/database.js');
+    log('✅ database.js loaded', true);
+    await db.openDatabase();
+    log('✅ IndexedDB opened', true);
+  }
+  catch(e) { log('❌ database.js FAILED: ' + e.message, false); return; }
+
+  // Test 4: auth
+  try { await import('./js/lib/auth.js'); log('✅ auth.js loaded', true); }
+  catch(e) { log('❌ auth.js FAILED: ' + e.message, false); }
+
+  // Test 5: audit
+  try { await import('./js/lib/audit.js'); log('✅ audit.js loaded', true); }
+  catch(e) { log('❌ audit.js FAILED: ' + e.message, false); }
+
+  // Test 6: router
+  try { await import('./js/lib/router.js'); log('✅ router.js loaded', true); }
+  catch(e) { log('❌ router.js FAILED: ' + e.message, false); }
+
+  // Test 7: seed
+  try { 
+    var seed = await import('./js/lib/seed.js');
+    log('✅ seed.js loaded', true);
+    await seed.seedDatabase();
+    log('✅ seedDatabase() completed', true);
+  }
+  catch(e) { log('❌ seed.js FAILED: ' + e.message + ' | ' + e.stack, false); }
+
+  // Test 8: dashboard page
+  try { await import('./js/pages/dashboard.js'); log('✅ dashboard.js loaded', true); }
+  catch(e) { log('❌ dashboard.js FAILED: ' + e.message, false); }
+
+  // Test 9: projects page
+  try { await import('./js/pages/projects.js'); log('✅ projects.js loaded', true); }
+  catch(e) { log('❌ projects.js FAILED: ' + e.message, false); }
+
+  // Test 10: approvals page
+  try { await import('./js/pages/approvals.js'); log('✅ approvals.js loaded', true); }
+  catch(e) { log('❌ approvals.js FAILED: ' + e.message, false); }
+
+  // Test 11: audit page
+  try { await import('./js/pages/audit.js'); log('✅ audit.js (page) loaded', true); }
+  catch(e) { log('❌ audit.js (page) FAILED: ' + e.message, false); }
+
+  // Test 12: reports page
+  try { await import('./js/pages/reports.js'); log('✅ reports.js loaded', true); }
+  catch(e) { log('❌ reports.js FAILED: ' + e.message, false); }
+
+  // Test 13: app.js
+  try { 
+    var app = await import('./js/app.js');
+    log('✅ app.js loaded', true);
+    log('🚀 Calling init()...', true);
+    await app.init();
+    log('✅ init() completed!', true);
+  }
+  catch(e) { log('❌ app.js FAILED: ' + e.message + ' | ' + e.stack, false); }
+}
+
+test();
+</script>
+</body></html>

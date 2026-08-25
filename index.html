@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <script>
+    (function() {
+      var theme = localStorage.getItem('nirmaan_theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.addEventListener('DOMContentLoaded', function() {
+        if (document.body) document.body.setAttribute('data-theme', theme);
+      });
+    })();
+  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nirmaan — Secure, version-controlled digital platform for construction project design governance.">
+  <title>Nirmaan — Digital Trust in Construction Design Management</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+  <link rel="stylesheet" href="css/styles.css?v=3">
+  <style>
+    .loading-screen {
+      position: fixed; inset: 0; background: var(--bg-primary);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 10000; transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    .loading-screen.hidden { opacity: 0; visibility: hidden; }
+    .loading-logo {
+      width: 64px; height: 64px; background: var(--gradient-primary);
+      border-radius: var(--radius-lg); display: flex; align-items: center;
+      justify-content: center; font-size: 32px; margin-bottom: 20px;
+      animation: logoPulse 2s ease-in-out infinite;
+    }
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 30px rgba(59, 130, 246, 0.3); }
+    }
+    .loading-text {
+      font-size: 20px; font-weight: 700;
+      background: var(--gradient-primary); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 24px;
+    }
+    .loading-bar { width: 200px; height: 3px; background: var(--bg-tertiary); border-radius: 9999px; overflow: hidden; }
+    .loading-bar-fill {
+      width: 30%; height: 100%; background: var(--gradient-primary);
+      border-radius: 9999px; animation: loadingBar 1.5s ease-in-out infinite;
+    }
+    @keyframes loadingBar {
+      0% { width: 0%; margin-left: 0%; }
+      50% { width: 60%; margin-left: 20%; }
+      100% { width: 0%; margin-left: 100%; }
+    }
+    .loading-error { color: #ef4444; font-size: 13px; margin-top: 16px; max-width: 500px; text-align: center; }
+  </style>
+</head>
+<body>
+  <!-- Loading Screen -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-logo">🏗️</div>
+    <div class="loading-text">Nirmaan</div>
+    <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+    <div id="loading-error" class="loading-error" style="display:none;"></div>
+  </div>
+  
+  <!-- App Root -->
+  <div id="app"></div>
+  
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+  
+  <!-- App bootstrap — NOT a module so it can catch module loading errors -->
+  <script>
+    function hideLoading() {
+      var ls = document.getElementById('loading-screen');
+      if (ls) { ls.classList.add('hidden'); setTimeout(function() { ls.remove(); }, 500); }
+    }
+    function showLoadError(msg) {
+      var el = document.getElementById('loading-error');
+      if (el) { el.textContent = msg; el.style.display = 'block'; }
+      console.error('Nirmaan load error:', msg);
+    }
+
+    // Dynamically import the app module — this lets us catch import errors
+    import('./js/app.js?v=' + Date.now())
+      .then(function(module) {
+        return module.init();
+      })
+      .then(function() {
+        hideLoading();
+      })
+      .catch(function(err) {
+        console.error('Nirmaan initialization failed:', err);
+        showLoadError('Error: ' + err.message + ' — Check browser console (F12) for details.');
+        // Still try to hide loading and show error in app div
+        var appDiv = document.getElementById('app');
+        if (appDiv) {
+          hideLoading();
+          appDiv.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:32px;text-align:center;">'
+            + '<div>'
+            + '<div style="font-size:64px;margin-bottom:16px;">⚠️</div>'
+            + '<h1 style="font-size:24px;font-weight:700;margin-bottom:8px;color:#f1f5f9;">Initialization Error</h1>'
+            + '<p style="color:#94a3b8;margin-bottom:8px;">' + err.message + '</p>'
+            + '<p style="color:#64748b;font-size:13px;margin-bottom:16px;">Open browser console (F12) for full error details.</p>'
+            + '<button onclick="location.reload()" style="padding:10px 24px;background:#3b82f6;color:white;border:none;border-radius:8px;cursor:pointer;font-weight:600;">Reload</button>'
+            + '</div></div>';
+        }
+      });
+  </script>
+</body>
+</html>
