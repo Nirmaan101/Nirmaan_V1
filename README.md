@@ -15,26 +15,7 @@ Nirmaan is a lightweight construction governance platform engineered to streamli
 * **Budget Tracking:** Dynamic cost-overrun detection with stage-wise financial progress bars.
 * **Audit Trail:** Tamper-evident logging of every action, timestamp, and revision[cite: 1, 2].
 
----
-
-### Stakeholder Permissions
-
-| Role | Submit | Review | Approve |
-| :--- | :--- | :--- | :--- |
-| **Owner** | Limited[cite: 1] | Yes[cite: 1] | Major & project-level[cite: 1] |
-| **PMC** | Project docs[cite: 1] | All disciplines[cite: 1] | Governance/coordination[cite: 1] |
-| **Architect / Consultants** | Discipline designs[cite: 1] | Coordination[cite: 1] | Discipline approvals[cite: 1] |
-| **Authority** | Statutory docs[cite: 1] | Compliance[cite: 1] | Official permits[cite: 1] |
-| **Contractor** | Site evidence[cite: 1] | Limited[cite: 1] | *No design approval*[cite: 1] |
-
----
-
 ### Quick Start
 
 1. Clone repo: `git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git`
 2. Open `index.html` in any modern web browser (or run `npx serve .`).
-
----
-
-### License
-MIT
