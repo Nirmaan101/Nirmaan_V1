@@ -456,7 +456,15 @@ function setupRoutes() {
   registerRoute('projects', safePage(renderProjects, 'Projects'));
   registerRoute('projects/new', safePage(renderNewProject, 'New Project'));
   registerRoute('projects/:id', safePage(renderProjectDetail, 'Project Detail'));
+  registerRoute('projects/:id/documents', safePage((c, p) => renderProjectDetail(c, { ...p, tab: 'documents' }), 'Project Documents'));
+  registerRoute('projects/:id/cr', safePage((c, p) => renderProjectDetail(c, { ...p, tab: 'cr' }), 'Project Change Requests'));
+  registerRoute('projects/:id/rfi', safePage((c, p) => renderProjectDetail(c, { ...p, tab: 'rfi' }), 'Project RFIs'));
+  registerRoute('projects/:id/delays', safePage((c, p) => renderProjectDetail(c, { ...p, tab: 'delays' }), 'Project Delays'));
+  registerRoute('projects/:id/financials', safePage((c, p) => renderProjectDetail(c, { ...p, tab: 'financials' }), 'Project Financials'));
+  registerRoute('projects/:id/clearances', safePage((c, p) => renderProjectDetail(c, { ...p, tab: 'clearances' }), 'Project Clearances'));
   registerRoute('projects/:id/documents/:docId', safePage(renderDocumentDetail, 'Document Detail'));
+  registerRoute('documents', safePage((c) => { window.location.hash = 'projects'; }, 'Documents'));
+  registerRoute('documents/:id', safePage(renderDocumentDetail, 'Document Detail'));
   registerRoute('approvals', safePage(renderApprovals, 'Approvals'));
   registerRoute('audit', safePage(renderAudit, 'Audit Trail'));
   registerRoute('reports', safePage(renderReports, 'Reports'));
@@ -467,8 +475,9 @@ function setupRoutes() {
       const breadcrumbs = document.getElementById('breadcrumbs');
       if (!breadcrumbs) return;
       
-      const hash = window.location.hash.slice(1) || 'dashboard';
-      const parts = hash.split('/');
+      const rawHash = window.location.hash.slice(1) || 'dashboard';
+      const cleanHash = rawHash.split('?')[0];
+      const parts = cleanHash.split('/');
       
       let html = '';
       let currentPath = '';
@@ -480,9 +489,9 @@ function setupRoutes() {
         
         if (index > 0) html += '<span class="separator"> / </span>';
         if (index === parts.length - 1) {
-          html += `<span class="crumb current">${label}</span>`;
+          html += `<span class="crumb current">${escapeHtml(label)}</span>`;
         } else {
-          html += `<span class="crumb" onclick="window.location.hash='${currentPath}'">${label}</span>`;
+          html += `<span class="crumb" style="cursor:pointer;" onclick="window.location.hash='${currentPath}'">${escapeHtml(label)}</span>`;
         }
       });
       
@@ -492,7 +501,7 @@ function setupRoutes() {
       document.querySelectorAll('.sidebar-link').forEach(link => {
         link.classList.remove('active');
         const linkRoute = link.dataset.route;
-        if (linkRoute && (hash === linkRoute || hash.startsWith(linkRoute + '/'))) {
+        if (linkRoute && (cleanHash === linkRoute || cleanHash.startsWith(linkRoute + '/'))) {
           link.classList.add('active');
         }
       });
