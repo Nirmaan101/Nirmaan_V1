@@ -8,23 +8,21 @@ import { seedDatabase } from './lib/seed.js';
 import { getCurrentUser, loginAs, logout, isAuthenticated } from './lib/auth.js';
 import { ROLES } from './lib/constants.js';
 import { initRouter, registerRoute } from './lib/router.js';
-import { stringToColor } from './lib/utils.js';
+import { stringToColor, escapeHtml } from './lib/utils.js';
 
 // Page modules — loaded dynamically to prevent one broken module from killing everything
 let renderDashboard, renderProjects, renderNewProject, renderProjectDetail, renderDocumentDetail;
 let renderApprovals, renderAudit, renderReports;
 const moduleErrors = {};
 
-const V = '?v=' + Date.now();
-
 async function loadPageModules() {
   try {
-    const dash = await import('./pages/dashboard.js' + V);
+    const dash = await import('./pages/dashboard.js');
     renderDashboard = dash.renderDashboard;
   } catch (e) { console.error('Failed to load dashboard module:', e); moduleErrors['Dashboard'] = e; }
 
   try {
-    const proj = await import('./pages/projects.js' + V);
+    const proj = await import('./pages/projects.js');
     renderProjects = proj.renderProjects;
     renderNewProject = proj.renderNewProject;
     renderProjectDetail = proj.renderProjectDetail;
@@ -38,17 +36,17 @@ async function loadPageModules() {
   }
 
   try {
-    const appr = await import('./pages/approvals.js' + V);
+    const appr = await import('./pages/approvals.js');
     renderApprovals = appr.renderApprovals;
   } catch (e) { console.error('Failed to load approvals module:', e); moduleErrors['Approvals'] = e; }
 
   try {
-    const aud = await import('./pages/audit.js' + V);
+    const aud = await import('./pages/audit.js');
     renderAudit = aud.renderAudit;
   } catch (e) { console.error('Failed to load audit module:', e); moduleErrors['Audit Trail'] = e; }
 
   try {
-    const rep = await import('./pages/reports.js' + V);
+    const rep = await import('./pages/reports.js');
     renderReports = rep.renderReports;
   } catch (e) { console.error('Failed to load reports module:', e); moduleErrors['Reports'] = e; }
 }
