@@ -17,10 +17,10 @@ export async function isSeeded() {
 }
 
 const PROJECT_IMAGES = {
-  proj_001: 'https://images.unsplash.com/photo-1541888946425-d0fbb186a5b7?q=80&w=800&auto=format&fit=crop', // Marina Bay Tower — Commercial Glass Skyscraper 3D Model
-  proj_002: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=800&auto=format&fit=crop', // Greenfield Residences — Residential Township Luxury Villa Model
-  proj_003: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=800&auto=format&fit=crop', // Metro Station — Infrastructure CAD Spatial Wireframe Tunnel Model
-  proj_004: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop'  // Heritage Hotel — Restoration Arch Scale Maquette Model
+  proj_001: 'assets/images/Marina Bay Tower Model.png',
+  proj_002: 'assets/images/Greenfield Residences Model.png',
+  proj_003: 'assets/images/Metro Station Line 4 Model.png',
+  proj_004: 'assets/images/Heritage Hotel Restoration.png'
 };
 
 /**
@@ -30,9 +30,9 @@ export async function syncProjectImages() {
   try {
     const projects = await getAllRecords('projects');
     for (const p of projects) {
-      if (!p.imageUrl && PROJECT_IMAGES[p.id]) {
+      if (PROJECT_IMAGES[p.id]) {
         p.imageUrl = PROJECT_IMAGES[p.id];
-        await addRecord('projects', p);
+        await putRecord('projects', p);
       }
     }
   } catch (e) {
@@ -934,6 +934,9 @@ export async function ensureComprehensiveData() {
     };
 
     for (const proj of allProjects) {
+      if (PROJECT_IMAGES[proj.id]) {
+        proj.imageUrl = PROJECT_IMAGES[proj.id];
+      }
       if (mockFinancialsMap[proj.id]) {
         proj.financials = mockFinancialsMap[proj.id];
         proj.budget = '$' + mockFinancialsMap[proj.id].totalBudget.toLocaleString();
