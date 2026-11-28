@@ -4,6 +4,14 @@ Nirmaan is a lightweight construction governance platform engineered to streamli
 
 ---
 
+### Development & Tooling Transparency
+
+This prototype was conceptualized, architected, and built using **Antigravity** via iterative, structured prompt engineering.
+
+* **Product Strategy & System Design:** Domain research on construction governance workflows, stakeholder role matrices, drawing lifecycle states (IFC), and cascading delay mechanisms.
+* **Prompt Engineering & Tool Orchestration:** Structured, task-driven technical prompts supplied to Antigravity to generate clean, modular vanilla JavaScript, CSS3 components, and client-side state logic.
+* **Review & Verification:** End-to-end testing, non-destructive UI integration, and validation against real-world construction management constraints.
+
 ### Key Features
 
 * **Governance Lifecycle:** Strict flow from `Submit → Review → Change → Approve → Build → Evidence`[cite: 2].
